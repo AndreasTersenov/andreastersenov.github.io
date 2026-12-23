@@ -34,7 +34,7 @@ const research: Row[] = [
     when: "Oct 2026 – present",
     role: "GECO postdoctoral fellow",
     where: "Department of Astronomy, University of Virginia",
-    desc: "Cosmological analyses of weak-lensing and large-scale-structure survey data, and the statistical and machine-learning methods behind them, including simulation-based inference and deep generative models. Supervisor: S. Gontcho A Gontcho.",
+    desc: "Cosmological analyses of weak-lensing and large-scale-structure survey data, and the statistical and machine-learning methods behind them, including simulation-based inference and deep generative models. Member of DESI. Supervisor: S. Gontcho A Gontcho.",
   },
   {
     when: "2023 – present",

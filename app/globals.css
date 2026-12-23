@@ -334,27 +334,22 @@ html[data-theme="dark"] .hero-bg-canvas {
 /* -----------------------------
    Affiliations
    ----------------------------- */
-.affil { display: flex; flex-wrap: wrap; gap: 36px 48px; align-items: center; }
-.affil .label {
-  font-family: var(--font-body); font-size: 15px; color: var(--muted);
-  width: 100%; margin-bottom: 0;
-}
+.affil { display: grid; gap: 32px; }
+.affil .group { border-top: 1px solid var(--hairline); padding-top: 14px; }
+.affil .label { font-family: var(--font-body); font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+.affil .items { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; }
 .affil .item {
   font-family: var(--font-display); font-weight: var(--title-weight); font-size: 20px;
-  letter-spacing: -0.3px; color: var(--ink);
-  display: flex; align-items: center; gap: 8px;
+  letter-spacing: -0.3px; line-height: 1.3; color: var(--ink);
 }
+.affil .past .item { font-weight: 400; color: var(--body); }
 .affil .item .sub {
   font-weight: 400;
-  font-family: var(--font-body); font-size: 12px; color: var(--muted);
-  margin-top: 2px; display: block; letter-spacing: 0;
+  font-family: var(--font-body); font-size: 13px; color: var(--muted);
+  margin-top: 4px; display: block; letter-spacing: 0;
 }
 @media (min-width: 1000px) {
-  /* One row: tighten the gaps, then wrap the small print, before dropping to a second line. */
-  .affil { display: grid; grid-template-columns: repeat(5, auto); gap: 28px 24px; justify-content: space-between; align-items: start; }
-  .affil .label { grid-column: 1 / -1; }
-  .affil .item { white-space: nowrap; align-items: baseline; }
-  .affil .item .sub { white-space: normal; }
+  .affil { grid-template-columns: 3fr 5fr 4fr; gap: 40px; }
 }
 
 /* -----------------------------
@@ -680,7 +675,6 @@ html[data-theme="dark"] .profile-meta-row:last-child { border-bottom-color: var(
 html[data-theme="dark"] .profile-meta-row .val { color: var(--on-dark); }
 html[data-theme="dark"] .section-soft { background: var(--surface-dark-soft); }
 html[data-theme="dark"] .section-h h2 { color: var(--on-dark); }
-html[data-theme="dark"] .affil .item { color: var(--on-dark); }
 html[data-theme="dark"] .news-row { border-top-color: var(--hairline-dark); }
 html[data-theme="dark"] .news-row:last-child { border-bottom-color: var(--hairline-dark); }
 html[data-theme="dark"] .news-row .body { color: var(--on-dark); }

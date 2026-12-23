@@ -4,12 +4,29 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "../lib/gsap";
 
-const affiliations = [
-  { name: "University of Virginia", sub: "Department of Astronomy" },
-  { name: "Euclid",     sub: "Cosmological Survey" },
-  { name: "UNIONS",     sub: "Cosmological Survey" },
-  { name: "FORTH",      sub: "PhD 2023–2026, TITAN ERA Chair" },
-  { name: "CEA Saclay", sub: "PhD 2023–2026, CosmoStat lab" },
+type Group = { label: string; past?: boolean; items: { name: string; sub: string }[] };
+
+const groups: Group[] = [
+  {
+    label: "Current position",
+    items: [{ name: "University of Virginia", sub: "Department of Astronomy" }],
+  },
+  {
+    label: "Collaborations",
+    items: [
+      { name: "Euclid", sub: "ESA space mission" },
+      { name: "DESI",   sub: "Spectroscopic survey" },
+      { name: "UNIONS", sub: "Imaging survey" },
+    ],
+  },
+  {
+    label: "Previously: PhD, 2023–2026",
+    past: true,
+    items: [
+      { name: "FORTH",      sub: "Institute of Astrophysics" },
+      { name: "CEA Saclay", sub: "CosmoStat lab" },
+    ],
+  },
 ];
 
 export default function AffiliationsStrip() {
@@ -37,17 +54,19 @@ export default function AffiliationsStrip() {
   );
 
   return (
-    <section className="section section-tight" ref={ref}>
+    <section className="section section-tight" ref={ref} aria-label="Affiliations and collaborations">
       <div className="container-1200">
         <div className="affil">
-          <div className="label">
-            Affiliations &amp; collaborations
-          </div>
-          {affiliations.map((a, i) => (
-            <div className="item" key={i}>
-              <div>
-                {a.name}
-                <span className="sub">{a.sub}</span>
+          {groups.map((g) => (
+            <div className={g.past ? "group past" : "group"} key={g.label}>
+              <div className="label">{g.label}</div>
+              <div className="items">
+                {g.items.map((a) => (
+                  <div className="item" key={a.name}>
+                    {a.name}
+                    <span className="sub">{a.sub}</span>
+                  </div>
+                ))}
               </div>
             </div>
           ))}
