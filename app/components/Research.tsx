@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
 import SectionHeader from "./SectionHeader";
+import FeedbackFigure from "./FeedbackFigure";
+import JointFigure from "./JointFigure";
 import LensingFigure from "./LensingFigure";
-import RatioPlot from "./RatioPlot";
 import Reveal from "./Reveal";
 
 type Topic = {
   title: string;
-  /** full-width figure, with the text underneath */
-  wide?: boolean;
   body: ReactNode;
   papers: { label: string; arxiv: string }[];
   figure: ReactNode;
@@ -30,7 +29,6 @@ const topics: Topic[] = [
       { label: "Tersenov et al. 2025", arxiv: "2501.06961" },
       { label: "Leterme et al. 2026", arxiv: "2603.22006" },
     ],
-    wide: true,
     figure: <LensingFigure />,
     caption:
       "Drag to compare. An illustration based on a simulated mass map from Leterme et al. 2026, with the distortion exaggerated.",
@@ -47,21 +45,9 @@ const topics: Topic[] = [
       </>
     ),
     papers: [{ label: "Tersenov et al. 2026a", arxiv: "2609.09131" }],
-    figure: (
-      <RatioPlot
-        reference="Power spectrum"
-        min={0.8}
-        max={3.1}
-        rows={[
-          { label: "2,000 deg²", value: 1.15, err: 0.18 },
-          { label: "5,000 deg²", value: 1.6, err: 0.19 },
-          { label: "14,000 deg²", value: 1.8, err: 0.58 },
-          { label: "Full sky", value: 2.61, err: 0.41 },
-        ]}
-      />
-    ),
+    figure: <FeedbackFigure />,
     caption:
-      "Figure of merit of the starlet ℓ1-norm relative to the power spectrum, by survey area, on scales safe from feedback. Higher means tighter constraints.",
+      "Constraints (68% and 95%) from a simulated 14,000 deg² survey with galaxy feedback, before and after dropping the affected scales; for the power spectrum, everything above multipole 460. Map (simulated, without noise) and contours from Tersenov et al. 2026a.",
   },
   {
     title: "Wavelets and neural networks",
@@ -74,19 +60,9 @@ const topics: Topic[] = [
       </>
     ),
     papers: [{ label: "Tersenov et al. 2026b", arxiv: "2611.38212" }],
-    figure: (
-      <RatioPlot
-        reference="Neural network"
-        min={0.65}
-        max={1.1}
-        rows={[
-          { label: "ℓ1, separate bins", value: 0.74, err: 0.01 },
-          { label: "ℓ1 + bin products", value: 0.92, err: 0.06 },
-          { label: "Joint ℓ1", value: 1.01, err: 0.03 },
-        ]}
-      />
-    ),
-    caption: "Figure of merit of three versions of the ℓ1-norm relative to the neural network. Higher means tighter constraints.",
+    figure: <JointFigure />,
+    caption:
+      "Point at a cell to see which pixels it collects. One wavelet scale of two simulated maps; the constraints (68% and 95%) use all scales and four bins. Maps and contours from Tersenov et al. 2026b.",
   },
 ];
 
@@ -98,7 +74,7 @@ export default function Research() {
         <div className="topic-list">
         {topics.map((t) => (
           <Reveal key={t.title}>
-            <article className={t.wide ? "topic topic-wide" : "topic"}>
+            <article className="topic">
               <h3>{t.title}</h3>
               <div className="topic-text">
                 <p>{t.body}</p>
