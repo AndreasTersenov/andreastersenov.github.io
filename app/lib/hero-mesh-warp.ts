@@ -2,6 +2,10 @@
    hero-mesh-warp.ts — square spacetime mesh + two fields + line-bound particles.
    Ported from the design-system reference (hero-mesh-warp.js, v5).
 
+   The mesh is displaced the way a weak gravitational lens displaces the sky:
+   the displacement is the gradient of a potential, so it has no rotation, and
+   the squeeze is kept below 1, so neighbouring lines never cross.
+
    Public entry: initHeroMeshWarp(canvas) → cleanup function.
    ========================================================================== */
 
@@ -14,16 +18,21 @@ const CONFIG = {
   mobileSegmentsPerLine:      6,
   edgeBuffer:                 160,
 
-  wellCount:                  8,
-  wellAmplitudeRange:         [850, 1200] as [number, number],
-  wellSwirlFractionRange:     [0.0, 0.05] as [number, number],
+  wellCount:                  6,
+  mobileWellCount:            3,
+  // Pull of a well: how much it squeezes the mesh at its centre. 0 leaves it
+  // alone; at 1 the lines would meet.
+  wellPullRange:              [0.7, 0.85] as [number, number],
   wellNegativeProbability:    0.15,
-  wellEpsilonRange:           [100, 140] as [number, number],
-  wellDriftPeriodRange:       [30000, 56000] as [number, number],
-  wellDriftAmpFraction:       0.25,
+  wellCoreRange:              [120, 180] as [number, number],
+  mobileWellCoreRange:        [90, 130] as [number, number],
+  wellDriftPeriodRange:       [20000, 36000] as [number, number],
+  wellDriftAmpFraction:       0.5,   // of the well's own cell
 
-  displacementCap:            90,
-  displacementAlpha:          0.72,
+  displacementCap:            140,
+  /** most the wells may squeeze the mesh together, and with the cursor added */
+  maxSqueeze:                 0.8,
+  maxSqueezeWithCursor:       0.88,
 
   visibilityNoiseScale:       1 / 450,
   visibilityNoiseTimeSpeed:   0.05,
@@ -33,9 +42,11 @@ const CONFIG = {
   smoothstepEdge0:           -1.2,
   smoothstepEdge1:            1.2,
 
-  cursorGravityAmplitude:     950,
-  cursorGravityEpsilon:       140,
-  cursorSwirlFraction:        0.05,
+  // The cursor pulls harder and wider than any well, and wells near it give way.
+  cursorPull:                 0.86,
+  cursorCore:                 230,
+  cursorFollowMs:             90,
+  cursorHoldMs:               350,
   cursorVisibilityAmplitude:  0.60,
   cursorVisibilitySigma:      140,
   cursorRiseMs:               200,
@@ -129,7 +140,9 @@ type Well = {
   id: number; cx: number; cy: number;
   driftAmpX: number; driftAmpY: number;
   phaseX: number; phaseY: number; period: number;
-  A: number; B: number; eps: number; eps2: number;
+  pull: number; core2: number;
+  /** pull after the limit for crowding */
+  now: number;
   x: number; y: number;
 };
 
@@ -163,7 +176,10 @@ export function initHeroMeshWarp(canvas: HTMLCanvasElement): () => void {
   let visBlurOff = 17;
 
   let mouseX = -1e6, mouseY = -1e6, mouseLastMove = -1e6;
+  /** where the cursor's pull is centred; it glides after the mouse */
+  let pullX = -1e6, pullY = -1e6;
   let cursorAmp    = 0;
+  let cursorPull   = 0;
   let cursorVisAmp = 0;
   let running      = !document.hidden;
   let lastT        = performance.now();
@@ -171,8 +187,7 @@ export function initHeroMeshWarp(canvas: HTMLCanvasElement): () => void {
   let rafId        = 0;
   let stopped      = false;
 
-  const ALPHA      = CONFIG.displacementAlpha;
-  const cursorEps2 = CONFIG.cursorGravityEpsilon * CONFIG.cursorGravityEpsilon;
+  const cursorCore2 = CONFIG.cursorCore * CONFIG.cursorCore;
   const visSigma2  = CONFIG.cursorVisibilitySigma * CONFIG.cursorVisibilitySigma;
 
   function displace(px: number, py: number, outVec: [number, number]) {
@@ -180,19 +195,13 @@ export function initHeroMeshWarp(canvas: HTMLCanvasElement): () => void {
     for (let i = 0; i < wells.length; i++) {
       const m = wells[i];
       const ex = px - m.x, ey = py - m.y;
-      const denom = Math.pow(ex*ex + ey*ey + m.eps2, ALPHA);
-      const fA = m.A / denom;
-      const fB = m.B / denom;
-      dx -= ex * fA; dy -= ey * fA;
-      dx -= ey * fB; dy += ex * fB;
+      const f = (m.now * m.core2) / (ex*ex + ey*ey + m.core2);
+      dx -= ex * f; dy -= ey * f;
     }
-    if (cursorAmp > 0.5) {
-      const ex = px - mouseX, ey = py - mouseY;
-      const denom = Math.pow(ex*ex + ey*ey + cursorEps2, ALPHA);
-      const fA = cursorAmp / denom;
-      const fB = (cursorAmp * CONFIG.cursorSwirlFraction) / denom;
-      dx -= ex * fA; dy -= ey * fA;
-      dx -= ey * fB; dy += ex * fB;
+    if (cursorPull > 0.001) {
+      const ex = px - pullX, ey = py - pullY;
+      const f = (cursorPull * cursorCore2) / (ex*ex + ey*ey + cursorCore2);
+      dx -= ex * f; dy -= ey * f;
     }
     const mag = Math.hypot(dx, dy);
     if (mag > 1e-6) {
@@ -203,12 +212,56 @@ export function initHeroMeshWarp(canvas: HTMLCanvasElement): () => void {
     outVec[0] = dx; outVec[1] = dy;
   }
 
+  /** Strongest squeeze of the mesh at a point: the largest eigenvalue of minus the displacement gradient. */
+  function squeeze(px: number, py: number) {
+    let xx = 0, yy = 0, xy = 0;
+    for (const m of wells) {
+      const ex = px - m.x, ey = py - m.y;
+      const q = 1 / (ex*ex + ey*ey + m.core2);
+      const f = m.now * m.core2 * q;
+      xx += f * (1 - 2 * ex * ex * q);
+      yy += f * (1 - 2 * ey * ey * q);
+      xy -= f * 2 * ex * ey * q;
+    }
+    return (xx + yy + Math.hypot(xx - yy, 2 * xy)) / 2;
+  }
+
+  /**
+   * Keep the squeeze below its limit everywhere. Wells that crowd each other are weakened first, so
+   * the others keep their pull; a coarse grid then catches what is left in between.
+   */
+  function limitWells() {
+    for (const m of wells) m.now = m.pull;
+    for (let pass = 0; pass < 3; pass++) {
+      const gains = wells.map((m) => Math.min(1, CONFIG.maxSqueeze / Math.max(squeeze(m.x, m.y), 1e-6)));
+      wells.forEach((m, i) => { m.now *= gains[i]; });
+    }
+    let most = 0;
+    for (let y = -40; y <= H + 40; y += 60)
+      for (let x = -40; x <= W + 40; x += 60) most = Math.max(most, squeeze(x, y));
+    const gain = Math.min(1, CONFIG.maxSqueeze / Math.max(most, 1e-6));
+    for (const m of wells) m.now *= gain;
+  }
+
+  /** Wells near the cursor give way to it; it then gets all the room up to the limit. */
+  function limitCursor() {
+    const share = cursorAmp / CONFIG.cursorPull;
+    const reach = (m: Well) => {
+      const ex = m.x - pullX, ey = m.y - pullY;
+      return cursorCore2 / (ex*ex + ey*ey + cursorCore2);
+    };
+    for (const m of wells) m.now *= 1 - share * reach(m);
+    let room = CONFIG.maxSqueezeWithCursor - squeeze(pullX, pullY);
+    for (const m of wells) room = Math.min(room, (CONFIG.maxSqueezeWithCursor - squeeze(m.x, m.y)) / reach(m));
+    cursorPull = Math.max(0, Math.min(cursorAmp, room));
+  }
+
   function visibilityRaw(x: number, y: number, t: number) {
     const s = CONFIG.visibilityNoiseScale;
     const r = noiseVis(x * s, y * s, t * 0.001 * CONFIG.visibilityNoiseTimeSpeed);
     let cursorBoost = 0;
     if (cursorVisAmp > 0.01) {
-      const ex = x - mouseX, ey = y - mouseY;
+      const ex = x - pullX, ey = y - pullY;
       cursorBoost = cursorVisAmp * Math.exp(-(ex*ex + ey*ey) / (2 * visSigma2));
     }
     return CONFIG.vMin + (CONFIG.vMax - CONFIG.vMin) *
@@ -227,29 +280,34 @@ export function initHeroMeshWarp(canvas: HTMLCanvasElement): () => void {
 
   function setupWells() {
     wells = [];
-    const [aMin, aMax] = CONFIG.wellAmplitudeRange;
-    const [eMin, eMax] = CONFIG.wellEpsilonRange;
+    const [aMin, aMax] = CONFIG.wellPullRange;
+    const [eMin, eMax] = mobile ? CONFIG.mobileWellCoreRange : CONFIG.wellCoreRange;
     const [pMin, pMax] = CONFIG.wellDriftPeriodRange;
-    const [sMin, sMax] = CONFIG.wellSwirlFractionRange;
-    for (let i = 0; i < CONFIG.wellCount; i++) {
-      const eps    = eMin + Math.random() * (eMax - eMin);
+    const count = mobile ? CONFIG.mobileWellCount : CONFIG.wellCount;
+    // One well per cell of a loose grid, so that they start spread out.
+    const cols  = Math.max(1, Math.round(Math.sqrt((count * W) / H)));
+    const rows  = Math.ceil(count / cols);
+    const cells = Array.from({ length: cols * rows }, (_, i) => i);
+    for (let i = cells.length - 1; i > 0; i--) {
+      const j = (Math.random() * (i + 1)) | 0;
+      [cells[i], cells[j]] = [cells[j], cells[i]];
+    }
+    for (let i = 0; i < count; i++) {
+      const core   = eMin + Math.random() * (eMax - eMin);
       const sign   = Math.random() < CONFIG.wellNegativeProbability ? -1 : 1;
-      const A      = sign * (aMin + Math.random() * (aMax - aMin));
-      const swirlF = sMin + Math.random() * (sMax - sMin);
-      const swirlSign = Math.random() < 0.5 ? -1 : 1;
-      const B      = swirlSign * swirlF * Math.abs(A);
+      const pull   = sign * (aMin + Math.random() * (aMax - aMin));
       wells.push({
         id:        i + 1,
-        cx:        W * (-0.1 + 1.2 * Math.random()),
-        cy:        H * (-0.1 + 1.2 * Math.random()),
-        driftAmpX: W * CONFIG.wellDriftAmpFraction,
-        driftAmpY: H * CONFIG.wellDriftAmpFraction,
+        cx:        (W / cols) * ((cells[i] % cols) + 0.2 + 0.6 * Math.random()),
+        cy:        (H / rows) * (Math.floor(cells[i] / cols) + 0.2 + 0.6 * Math.random()),
+        driftAmpX: (W / cols) * CONFIG.wellDriftAmpFraction,
+        driftAmpY: (H / rows) * CONFIG.wellDriftAmpFraction,
         phaseX:    Math.random() * 1000,
         phaseY:    Math.random() * 1000,
         period:    pMin + Math.random() * (pMax - pMin),
-        A, B,
-        eps,
-        eps2:      eps * eps,
+        pull,
+        core2:     core * core,
+        now:       pull,
         x: 0, y: 0,
       });
     }
@@ -351,26 +409,34 @@ export function initHeroMeshWarp(canvas: HTMLCanvasElement): () => void {
       m.x = m.cx + noiseGeom(t + m.phaseX, 0, m.id)       * m.driftAmpX;
       m.y = m.cy + noiseGeom(0, t + m.phaseY, m.id + 100) * m.driftAmpY;
     }
+    limitWells();
   }
 
   function updateCursor(now: number, dt: number) {
+    // Far from the mouse, for example when it comes back at another edge: let go first, then start there.
+    const far    = Math.hypot(mouseX - pullX, mouseY - pullY) > 350;
+    const follow = cursorAmp < 0.02 ? 1 : far ? 0 : 1 - Math.exp((-dt * 1000) / CONFIG.cursorFollowMs);
+    pullX += (mouseX - pullX) * follow;
+    pullY += (mouseY - pullY) * follow;
     const dtMouse = now - mouseLastMove;
     let targetGrav: number, targetVis: number;
-    if (touch) { targetGrav = 0; targetVis = 0; }
-    else if (dtMouse < 60) {
-      targetGrav = CONFIG.cursorGravityAmplitude;
+    if (touch || (far && !follow)) { targetGrav = 0; targetVis = 0; }
+    else if (dtMouse < CONFIG.cursorHoldMs) {
+      targetGrav = CONFIG.cursorPull;
       targetVis  = CONFIG.cursorVisibilityAmplitude;
-    } else if (dtMouse < 60 + CONFIG.cursorDecayMs) {
-      const f = Math.max(0, 1 - (dtMouse - 60) / CONFIG.cursorDecayMs);
-      targetGrav = CONFIG.cursorGravityAmplitude * f;
+    } else if (dtMouse < CONFIG.cursorHoldMs + CONFIG.cursorDecayMs) {
+      const f = Math.max(0, 1 - (dtMouse - CONFIG.cursorHoldMs) / CONFIG.cursorDecayMs);
+      targetGrav = CONFIG.cursorPull * f;
       targetVis  = CONFIG.cursorVisibilityAmplitude * f;
     } else {
       targetGrav = 0; targetVis = 0;
     }
-    const tauG = targetGrav > cursorAmp ? CONFIG.cursorRiseMs : CONFIG.cursorDecayMs;
+    const decayMs = far ? CONFIG.cursorRiseMs : CONFIG.cursorDecayMs;
+    const tauG = targetGrav > cursorAmp ? CONFIG.cursorRiseMs : decayMs;
     cursorAmp += (targetGrav - cursorAmp) * Math.min(1, dt * 1000 / tauG);
-    const tauV = targetVis > cursorVisAmp ? CONFIG.cursorRiseMs : CONFIG.cursorDecayMs;
+    const tauV = targetVis > cursorVisAmp ? CONFIG.cursorRiseMs : decayMs;
     cursorVisAmp += (targetVis - cursorVisAmp) * Math.min(1, dt * 1000 / tauV);
+    limitCursor();
   }
 
   const tmp: [number, number] = [0, 0];
