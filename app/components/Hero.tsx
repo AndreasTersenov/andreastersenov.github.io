@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "../lib/gsap";
 import { initHeroMeshWarp } from "../lib/hero-mesh-warp";
+import { site } from "../lib/site";
 
 const HEADLINE = ["Cosmology"];
 const HEADLINE_ITALIC = ["and"];
@@ -14,10 +15,6 @@ const HEADLINE_TAIL = ["AI."];
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  const today = new Date();
-  const month = today.toLocaleString("en-US", { month: "long" }).toUpperCase();
-  const year = today.getFullYear();
 
   // Mesh-warp canvas — runs outside of GSAP context, manages its own RAF + listeners.
   useEffect(() => {
@@ -31,21 +28,19 @@ export default function Hero() {
     () => {
       if (!heroRef.current) return;
       const root = heroRef.current;
-      const kicker = root.querySelector(".hero-kicker");
       const words = root.querySelectorAll<HTMLElement>(".hero-word");
       const lede = root.querySelector(".lede");
       const ctas = root.querySelectorAll(".ctaRow .btn");
       const profile = root.querySelector(".profile-card");
       const profileMeta = root.querySelectorAll(".profile-meta-row");
 
-      gsap.set([kicker, lede, profile], { opacity: 0, y: 12 });
+      gsap.set([lede, profile], { opacity: 0, y: 12 });
       gsap.set(words, { opacity: 0, y: 28 });
       gsap.set(ctas, { opacity: 0, y: 10 });
       gsap.set(profileMeta, { opacity: 0, y: 8 });
 
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.to(kicker, { opacity: 1, y: 0, duration: 0.55 }, 0.05)
-        .to(words, { opacity: 1, y: 0, duration: 0.9, stagger: 0.045 }, 0.15)
+      tl.to(words, { opacity: 1, y: 0, duration: 0.9, stagger: 0.045 }, 0.15)
         .to(lede, { opacity: 1, y: 0, duration: 0.7 }, "-=0.4")
         .to(ctas, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08 }, "-=0.35")
         .to(profile, { opacity: 1, y: 0, duration: 0.9 }, 0.25)
@@ -58,14 +53,6 @@ export default function Hero() {
     <section className="hero" ref={heroRef}>
       <canvas ref={canvasRef} className="hero-bg-canvas" aria-hidden="true" />
       <div className="container-1200">
-        <Link href="/now" className="hero-kicker hero-kicker-link">
-          <span className="ep">NOW</span>
-          <span className="rule" />
-          <span>
-            CRETE &middot; {month} {year}
-          </span>
-          <span className="hero-kicker-arrow" aria-hidden="true">→</span>
-        </Link>
         <div className="hero-grid">
           <div>
             <h1>
@@ -92,9 +79,9 @@ export default function Hero() {
               ))}
             </h1>
             <p className="lede">
-              PhD candidate at the University of Crete / FORTH and CosmoStat &middot; CEA Paris-Saclay.
-              I study the large-scale structure of the Universe through weak gravitational lensing —
-              combining simulation-based inference, deep learning, and higher-order statistics.
+              I am a {site.role} at the {site.affiliation}. I study the large-scale structure of
+              the Universe through weak gravitational lensing, combining simulation-based inference,
+              deep learning, and higher-order statistics.
             </p>
             <div className="ctaRow">
               <Link className="btn btn-primary" href="/publications">Read my work</Link>
@@ -125,15 +112,15 @@ function ProfileCard() {
       <div className="profile-meta">
         <div className="profile-meta-row">
           <span className="lbl">Now</span>
-          <span className="val">PhD candidate · FORTH</span>
+          <span className="val">{site.role} · {site.affiliation}</span>
         </div>
         <div className="profile-meta-row">
-          <span className="lbl">Visiting</span>
-          <span className="val">CosmoStat · CEA Saclay</span>
+          <span className="lbl">Before</span>
+          <span className="val">PhD · Crete / FORTH and CEA Saclay</span>
         </div>
         <div className="profile-meta-row">
           <span className="lbl">Based in</span>
-          <span className="val">Heraklion · Saclay</span>
+          <span className="val">{site.location}</span>
         </div>
       </div>
     </div>

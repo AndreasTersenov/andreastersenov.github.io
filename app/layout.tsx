@@ -29,7 +29,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Andreas Tersenov — Cosmology and AI",
   description:
-    "PhD candidate in cosmology and astrostatistics at FORTH and CosmoStat / CEA Saclay. Weak gravitational lensing, simulation-based inference, and deep learning for the physical sciences.",
+    "Cosmologist and GECO postdoctoral fellow at the University of Virginia. Weak gravitational lensing, simulation-based inference, and deep learning for the physical sciences.",
 };
 
 // Inline pre-hydration script that reads the theme from localStorage before

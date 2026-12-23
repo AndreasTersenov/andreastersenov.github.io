@@ -6,11 +6,11 @@ import { gsap } from "../lib/gsap";
 import SpikeMark from "./SpikeMark";
 
 const affiliations = [
-  { name: "FORTH",      sub: "Institute of Computer Science · Astrophysics" },
-  { name: "CEA Saclay", sub: "CosmoStat lab" },
-  { name: "TITAN",      sub: "EU ERA Chair · AI in Astrophysics" },
+  { name: "University of Virginia", sub: "Department of Astronomy" },
   { name: "Euclid",     sub: "Cosmological Survey" },
   { name: "UNIONS",     sub: "Cosmological Survey" },
+  { name: "FORTH",      sub: "PhD 2023–2026 · TITAN ERA Chair" },
+  { name: "CEA Saclay", sub: "PhD 2023–2026 · CosmoStat lab" },
 ];
 
 export default function AffiliationsStrip() {
@@ -42,7 +42,6 @@ export default function AffiliationsStrip() {
       <div className="container-1200">
         <div className="affil">
           <div className="label">
-            <span style={{ color: "var(--primary)", fontFamily: "var(--font-mono)", marginRight: 10 }}>I</span>
             Affiliations &amp; collaborations
           </div>
           {affiliations.map((a, i) => (

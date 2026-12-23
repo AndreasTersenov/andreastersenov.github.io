@@ -2,6 +2,7 @@ import Link from "next/link";
 import PageFade from "../components/PageFade";
 import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
+import { repos } from "../lib/repos";
 
 export const metadata = { title: "CV — Andreas Tersenov" };
 
@@ -9,10 +10,10 @@ type Row = { when: string; role: string; where: string; desc?: string };
 
 const education: Row[] = [
   {
-    when: "2023 — 2026 (exp.)",
+    when: "2023 — 2026",
     role: "PhD in Physics",
     where: "University of Crete · FORTH & CEA Paris-Saclay",
-    desc: "Project: TITAN EU ERA Chair — Artificial Intelligence in Astrophysics. Topic: weak-lensing mass mapping and higher-order statistics for precision cosmology. Supervisors: J.-L. Starck, M. Kilbinger, V. Pavlidou.",
+    desc: "Thesis: Trustworthy non-Gaussian inference for weak-lensing cosmology (defended 14 September 2026). Project: TITAN EU ERA Chair, Artificial Intelligence in Astrophysics. Supervisors: J.-L. Starck, M. Kilbinger, V. Pavlidou.",
   },
   {
     when: "2022 — 2023",
@@ -30,13 +31,19 @@ const education: Row[] = [
 
 const research: Row[] = [
   {
+    when: "Oct 2026 — present",
+    role: "GECO postdoctoral fellow",
+    where: "Department of Astronomy · University of Virginia",
+    desc: "Cosmological analyses of weak-lensing and large-scale-structure survey data, and the statistical and machine-learning methods behind them, including simulation-based inference and deep generative models. Supervisor: S. Gontcho A Gontcho.",
+  },
+  {
     when: "2023 — present",
-    role: "Lead contributor & WG member · Euclid Collaboration",
+    role: "DR1 key-paper lead & HOWLS brick lead · Euclid Consortium",
     where: "Weak Lensing Science Working Group · HOWLS · OU-LE3",
     desc: "Lead of the Euclid key paper on cosmic-shear higher-order statistics for DR1. Lead of the Mass Mapping & Tomography brick within HOWLS.",
   },
   {
-    when: "2023 — present",
+    when: "2023 — 2026",
     role: "PhD fellow",
     where: "FORTH (Heraklion) · CosmoStat, CEA Paris-Saclay",
     desc: "Data-driven methods for weak lensing — physical forward models + simulation-based inference + deep learning. Member of Euclid and UNIONS.",
@@ -62,6 +69,7 @@ const research: Row[] = [
 ];
 
 const honors: Row[] = [
+  { when: "2026", role: "GECO Postdoctoral Fellowship", where: "University of Virginia" },
   {
     when: "Nov 2025",
     role: "2nd place — NeurIPS 2025 Weak Lensing Uncertainty Challenge",
@@ -72,38 +80,37 @@ const honors: Row[] = [
   { when: "2018 — 2019", role: "“Chrysanthos and Anastasia Karidis” Bequest Scholarship", where: "University of Crete" },
 ];
 
-const teaching: Row[] = [
+const organised: Row[] = [
+  { when: "July 2026", role: "Organiser · AstroStat School, Rome", where: "dotcampus, Rome" },
   {
     when: "June 2026",
-    role: "Lecturer · AstroStat School — New York",
+    role: "Organiser & lecturer · AstroStat School, New York",
     where: "CUNY Graduate Center, New York",
-    desc: "Bayesian inference, advanced sampling, deep learning (lectures + hands-on).",
+    desc: "Lectures and hands-on sessions: Bayesian inference, advanced sampling, deep learning.",
   },
   {
     when: "Nov 2025",
-    role: "Lecturer · Winter School for AstroStatistics",
+    role: "SOC & lecturer · Winter School for AstroStatistics",
     where: "SAASST, Sharjah, UAE",
-    desc: "Bayesian inference, advanced sampling, simulation-based inference (lectures + hands-on).",
+    desc: "Lectures and hands-on sessions: Bayesian inference, advanced sampling, simulation-based inference.",
   },
   {
     when: "2024 & 2025",
     role: "Co-organiser & lecturer · Astrostatistics Summer School in Crete",
     where: "FORTH, Heraklion",
-    desc: "Two editions. Bayesian inference & model selection (2024); MCMC & advanced sampling (2025); simulation-based inference (both).",
+    desc: "Lectures and hands-on sessions: Bayesian inference and model selection (2024), MCMC and advanced sampling (2025), simulation-based inference (both).",
   },
+  { when: "June 2025", role: "LOC · Euclid-LE3 meeting", where: "Hersonissos, Greece" },
+  { when: "May 2024", role: "LOC · COSMO 21, Statistical Challenges in 21st Century Cosmology", where: "Chania, Greece" },
+];
+
+const teaching: Row[] = [
   {
     when: "Fall 2024",
     role: "Assistant lecturer · Introduction to Data Science & Machine Learning",
     where: "University of Crete (undergraduate)",
     desc: "Core ML lectures, hands-on programming assignments, final-project mentoring.",
   },
-];
-
-const oss = [
-  { name: "wl-stats-torch", role: "Author / maintainer",        desc: "GPU-accelerated PyTorch library for weak-lensing summary statistics (2D & HEALPix)." },
-  { name: "bar-impact",     role: "Author / maintainer",        desc: "Tools to analyse the impact of baryons on cosmological weak-lensing contours via implicit-likelihood inference." },
-  { name: "weaklensing-uq", role: "Co-author / co-maintainer",  desc: "PnPMass mass-mapping algorithm + distribution-free uncertainty quantification for inverse problems." },
-  { name: "cosmostat",      role: "Contributor / maintainer",   desc: "Python/C++ package for cosmostatistics developed at the CosmoStat lab." },
 ];
 
 function Subsection({ title, rows }: { title: string; rows: Row[] }) {
@@ -143,25 +150,24 @@ export default function CVPage() {
           />
 
           <Subsection title="Education" rows={education} />
-          <Subsection title="Research roles" rows={research} />
+          <Subsection title="Appointments and research" rows={research} />
           <Subsection title="Honors & awards" rows={honors} />
-          <Subsection title="Teaching & schools organised" rows={teaching} />
+          <Subsection title="Schools and conferences organised" rows={organised} />
+          <Subsection title="Teaching" rows={teaching} />
 
           <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 400, fontSize: 28, letterSpacing: "-0.3px", margin: "48px 0 8px" }}>
             Open-source software
           </h3>
-          <Reveal stagger={0.06}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-              {oss.map((o) => (
-                <div className="card" data-reveal key={o.name} style={{ padding: 20 }}>
-                  <code style={{ color: "var(--primary)", fontSize: 14 }}>{o.name}</code>
-                  <p className="caption" style={{ marginTop: 4 }}>{o.role}</p>
-                  <p style={{ fontFamily: "var(--font-body)", fontSize: 14, color: "var(--body)", margin: "8px 0 0" }}>
-                    {o.desc}
-                  </p>
+          <Reveal stagger={0.04}>
+            {repos.map((r) => (
+              <div className="cv-row" data-reveal key={r.name}>
+                <a className="when" href={r.url} target="_blank" rel="noreferrer">{r.name}</a>
+                <div className="what">
+                  <p className="where">{r.role}</p>
+                  <p className="desc">{r.desc}</p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </Reveal>
 
           <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 400, fontSize: 28, letterSpacing: "-0.3px", margin: "48px 0 8px" }}>
@@ -169,9 +175,11 @@ export default function CVPage() {
           </h3>
           <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: "16px 32px", fontFamily: "var(--font-body)", fontSize: 14 }}>
             <span className="caption">Languages</span>
-            <span>Python · C++ · MATLAB · JavaScript · Mathematica</span>
+            <span>Python · C++</span>
             <span className="caption">ML / AI</span>
-            <span>JAX · PyTorch · Pyro / NumPyro · TensorFlow · DeepInverse · Hugging Face · W&amp;B</span>
+            <span>JAX · PyTorch · Pyro / NumPyro · DeepInverse · Hugging Face · W&amp;B</span>
+            <span className="caption">AI agents</span>
+            <span>Agentic engineering with Claude Code · multi-agent workflows · autonomous experiment loops on HPC clusters</span>
             <span className="caption">HPC</span>
             <span>MPI · CUDA · multiprocessing · national & international HPC clusters</span>
             <span className="caption">Tooling</span>
@@ -182,7 +190,7 @@ export default function CVPage() {
 
           <p style={{ marginTop: 56, fontSize: 13, color: "var(--muted)" }}>
             Looking for a deeper dive?{" "}
-            <Link href="/publications" style={{ color: "var(--primary)" }}>
+            <Link href="/publications" style={{ color: "var(--accent-text)" }}>
               See the publications list →
             </Link>
           </p>

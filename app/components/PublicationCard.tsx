@@ -2,34 +2,48 @@ export type Pub = {
   title: string;
   authors: string;
   venue: string;
-  year: number;
+  year?: number;
   tags?: string[];
-  thumb?: string | null;
-  flag?: string;
-  topic?: string;
+  /** arXiv identifier, e.g. "2501.06961" */
+  arxiv?: string;
+  doi?: string;
+  /** URL of the accompanying code */
+  code?: string;
 };
 
 export default function PublicationCard({ pub }: { pub: Pub }) {
+  const meta = [pub.year, ...(pub.tags ?? [])].filter(Boolean).join(" · ");
   return (
     <article className="pub" data-reveal>
-      <div className="thumb">
-        {pub.thumb ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={pub.thumb} alt="" />
-        ) : null}
-      </div>
       <div>
         <h3 className="title">{pub.title}</h3>
         <p className="authors">{pub.authors}</p>
         <p className="meta">
-          <em>{pub.venue}</em> · {pub.year}
-          {pub.tags ? ` · ${pub.tags.join(" · ")}` : ""}
+          <em>{pub.venue}</em>
+          {meta ? ` · ${meta}` : ""}
         </p>
       </div>
       <div className="actions">
-        {pub.flag && <span className="badge-coral">{pub.flag}</span>}
-        <span className="pub-link">arXiv ↗</span>
-        <span className="pub-link">BibTeX</span>
+        {pub.arxiv && (
+          <a className="pub-link" href={`https://arxiv.org/abs/${pub.arxiv}`} target="_blank" rel="noreferrer">
+            arXiv ↗
+          </a>
+        )}
+        {pub.doi && (
+          <a className="pub-link" href={`https://doi.org/${pub.doi}`} target="_blank" rel="noreferrer">
+            Journal ↗
+          </a>
+        )}
+        {pub.arxiv && (
+          <a className="pub-link" href={`https://arxiv.org/bibtex/${pub.arxiv}`} target="_blank" rel="noreferrer">
+            BibTeX
+          </a>
+        )}
+        {pub.code && (
+          <a className="pub-link" href={pub.code} target="_blank" rel="noreferrer">
+            Code ↗
+          </a>
+        )}
       </div>
     </article>
   );

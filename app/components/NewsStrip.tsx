@@ -9,48 +9,73 @@ type News = { date: string; body: ReactNode };
 
 const items: News[] = [
   {
-    date: "Nov 24, 2025",
+    date: "Nov 30, 2026",
     body: (
       <>
-        🏆 Our team came <strong>2nd place</strong> at the{" "}
-        <a href="#">NeurIPS 2025 Weak Lensing Uncertainty Challenge</a> — an international competition
-        on uncertainty-aware and OOD-detection AI methods for cosmology.
+        New paper on arXiv, led by Seung-gyu Hwang:{" "}
+        <a href="https://arxiv.org/abs/2611.40745">
+          Impact of source clustering on weak lensing higher-order statistics
+        </a>.
       </>
     ),
   },
   {
-    date: "Nov 10, 2025",
+    date: "Nov 27, 2026",
     body: (
       <>
-        Lecturing at the <a href="#">Sharjah Winter School for AstroStatistics</a> on Bayesian inference,
-        advanced sampling, and simulation-based inference.
+        New paper on arXiv:{" "}
+        <a href="https://arxiv.org/abs/2611.38212">
+          The joint wavelet ℓ1-norm matches neural compression for tomographic weak-lensing inference
+        </a>.
       </>
     ),
   },
   {
-    date: "Oct 06, 2025",
+    date: "Nov 06, 2026",
     body: (
       <>
-        New Euclid HOWLS paper 🌌 — &ldquo;<em>Towards a DR1 application of higher-order weak-lensing
-        statistics</em>&rdquo; is on arXiv. We show that higher-order statistics constrain dark energy
-        2.5× better than standard methods in a realistic Euclid DR1 setup.
+        The <a href="https://arxiv.org/abs/2611.10228">paper on the FAIR Universe Weak Lensing Challenge</a>{" "}
+        (NeurIPS 2025), where our team placed <strong>2nd</strong>, is on arXiv.
       </>
     ),
   },
   {
-    date: "Mar 31, 2025",
+    date: "Oct 29, 2026",
     body: (
       <>
-        Our paper &ldquo;<em>Impact of mass-mapping algorithms on cosmology inference</em>&rdquo; has been
-        published in <strong>Astronomy &amp; Astrophysics</strong> 🎉
+        Astronomy colloquium at the University of Virginia and NRAO: &ldquo;<em>Trustworthy
+        non-Gaussian inference for weak-lensing cosmology in the Euclid era</em>&rdquo;{" "}
+        (<a href="https://andreastersenov.github.io/talks/UVA_NRAO_colloquium/">slides</a>).
       </>
     ),
   },
   {
-    date: "Jan 08, 2025",
+    date: "Oct 2026",
     body: (
       <>
-        Spending the next 3 months at the <a href="#">CosmoStat Lab</a>, CEA Paris-Saclay.
+        Joined the Department of Astronomy at the <strong>University of Virginia</strong> as a GECO
+        postdoctoral fellow.
+      </>
+    ),
+  },
+  {
+    date: "Sep 14, 2026",
+    body: (
+      <>
+        Defended my PhD thesis, &ldquo;<em>Trustworthy non-Gaussian inference for weak-lensing
+        cosmology</em>&rdquo;, at the University of Crete{" "}
+        (<a href="https://andreastersenov.github.io/talks/PhD_Defense_2026/">slides</a>).
+      </>
+    ),
+  },
+  {
+    date: "Sep 08, 2026",
+    body: (
+      <>
+        New paper on arXiv:{" "}
+        <a href="https://arxiv.org/abs/2609.09131">
+          Mitigating baryonic effects in weak lensing with higher-order statistics
+        </a>, since accepted in Astronomy &amp; Astrophysics.
       </>
     ),
   },
@@ -83,7 +108,7 @@ export default function NewsStrip() {
   return (
     <section className="section" ref={ref}>
       <div className="container-1200">
-        <SectionHeader chapter="II" title="News" meta="Updates from the lab" />
+        <SectionHeader title="News" />
         <div className="newslist">
           {items.map((n, i) => (
             <div className="news-row" key={i}>
