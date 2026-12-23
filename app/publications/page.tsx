@@ -41,7 +41,7 @@ export default function PublicationsPage() {
     <PageFade>
       <section className="section">
         <div className="container-1200">
-          <SectionHeader title="Publications" meta={`${publications.length} works · ${span}`} />
+          <SectionHeader title="Publications" meta={`${publications.length} works, ${span}`} />
 
           <div className="filters" style={{ marginBottom: 32 }}>
             {filters.map((f) => (

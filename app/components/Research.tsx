@@ -1,21 +1,18 @@
 import type { ReactNode } from "react";
 import SectionHeader from "./SectionHeader";
+import LensingFigure from "./LensingFigure";
 import RatioPlot from "./RatioPlot";
 import Reveal from "./Reveal";
 
 type Topic = {
   title: string;
+  /** full-width figure, with the text underneath */
+  wide?: boolean;
   body: ReactNode;
   papers: { label: string; arxiv: string }[];
   figure: ReactNode;
   caption: ReactNode;
 };
-
-const maps = [
-  { src: "/research/shear.jpg", label: "Measured shear", alt: "One component of the noisy shear field, with masked regions left blank" },
-  { src: "/research/reconstruction.jpg", label: "Reconstruction", alt: "The mass map reconstructed from the shear by PnPMass" },
-  { src: "/research/truth.jpg", label: "True mass map", alt: "The true mass map of the simulation" },
-];
 
 const topics: Topic[] = [
   {
@@ -33,18 +30,10 @@ const topics: Topic[] = [
       { label: "Tersenov et al. 2025", arxiv: "2501.06961" },
       { label: "Leterme et al. 2026", arxiv: "2603.22006" },
     ],
-    figure: (
-      <div className="map-trio">
-        {maps.map((m) => (
-          <div key={m.src}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={m.src} alt={m.alt} width={452} height={452} loading="lazy" />
-            <span>{m.label}</span>
-          </div>
-        ))}
-      </div>
-    ),
-    caption: "PnPMass on simulated data. Panels from Leterme et al. 2026.",
+    wide: true,
+    figure: <LensingFigure />,
+    caption:
+      "Drag to compare. An illustration based on a simulated mass map from Leterme et al. 2026, with the distortion exaggerated.",
   },
   {
     title: "Cosmology that survives galaxy feedback",
@@ -109,14 +98,14 @@ export default function Research() {
         <div className="topic-list">
         {topics.map((t) => (
           <Reveal key={t.title}>
-            <article className="topic">
-              <div>
-                <h3>{t.title}</h3>
+            <article className={t.wide ? "topic topic-wide" : "topic"}>
+              <h3>{t.title}</h3>
+              <div className="topic-text">
                 <p>{t.body}</p>
                 <p className="topic-papers">
                   {t.papers.map((p) => (
                     <a className="pub-link" key={p.arxiv} href={`https://arxiv.org/abs/${p.arxiv}`} target="_blank" rel="noreferrer">
-                      {p.label} ↗
+                      {p.label}
                     </a>
                   ))}
                 </p>

@@ -30,7 +30,7 @@ const groups: YearGroup[] = [
       { date: "02 Dec 2025", title: "Weak Lensing Mass Mapping and Higher-Order Statistics for Precision Cosmology", event: "PhD Day", slug: "PhD_Day_2025" },
       { date: "Fall 2025", title: "Impact of Mass-Mapping and Baryonic Effects on Cosmology Inference", event: "Euclid WL-SWG and OU-SHE meeting", location: "Marseille" },
       { date: "11 Jun 2025", title: "Impact of Weak Lensing Mass-Mapping Algorithms on Cosmology Inference", event: "COLOURS workshop", location: "Saclay", slug: "COLOURS_Saclay_2025" },
-      { date: "28 Mar 2025", title: "Advanced Inference in Weak Lensing: Mass Mapping and Higher-Order Statistics for Precision Cosmology", event: "CCA · Flatiron Institute", slug: "CCA_Predoc_2025" },
+      { date: "28 Mar 2025", title: "Advanced Inference in Weak Lensing: Mass Mapping and Higher-Order Statistics for Precision Cosmology", event: "CCA, Flatiron Institute", slug: "CCA_Predoc_2025" },
       { date: "16 Jan 2025", title: "Impact of Weak Lensing Mass-Mapping Algorithms on Cosmology Inference", event: "TITAN meeting", location: "Saclay", slug: "TITAN_Saclay_2025" },
     ],
   },
@@ -62,14 +62,14 @@ export default function PresentationsPage() {
             title="Presentations"
             meta={
               <a className="pub-link" href={`${SLIDES_BASE}/`} target="_blank" rel="noreferrer">
-                andreastersenov.github.io/talks ↗
+                andreastersenov.github.io/talks
               </a>
             }
           />
 
           {groups.map((g) => (
             <div key={g.year}>
-              <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 400, fontSize: 28, letterSpacing: "-0.3px", margin: "48px 0 8px" }}>
+              <h3 style={{ fontFamily: "var(--font-display)", fontWeight: "var(--heading-weight)", fontSize: 26, letterSpacing: "-0.01em", margin: "48px 0 8px" }}>
                 {g.year}
               </h3>
               <Reveal stagger={0.04}>
@@ -78,12 +78,12 @@ export default function PresentationsPage() {
                     <div className="cv-row" data-reveal key={t.date + t.title}>
                       <span className="when">{t.date}</span>
                       <div className="what">
-                        <p className="role" style={{ fontSize: 18, letterSpacing: "-0.2px" }}>{t.title}</p>
-                        <p className="where">{t.location ? `${t.event} · ${t.location}` : t.event}</p>
+                        <p className="role" style={{ fontSize: 18 }}>{t.title}</p>
+                        <p className="where">{t.location ? `${t.event}, ${t.location}` : t.event}</p>
                         {t.slug && (
                           <p className="desc" style={{ marginTop: 6 }}>
                             <a className="pub-link" href={`${SLIDES_BASE}/${t.slug}/`} target="_blank" rel="noreferrer">
-                              Slides ↗
+                              Slides
                             </a>
                           </p>
                         )}
@@ -95,7 +95,7 @@ export default function PresentationsPage() {
             </div>
           ))}
 
-          <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 400, fontSize: 28, letterSpacing: "-0.3px", margin: "48px 0 8px" }}>
+          <h3 style={{ fontFamily: "var(--font-display)", fontWeight: "var(--heading-weight)", fontSize: 26, letterSpacing: "-0.01em", margin: "48px 0 8px" }}>
             Posters
           </h3>
           <Reveal stagger={0.04}>
@@ -103,8 +103,8 @@ export default function PresentationsPage() {
               <div className="cv-row" data-reveal key={p.title}>
                 <span className="when">{p.date}</span>
                 <div className="what">
-                  <p className="role" style={{ fontSize: 18, letterSpacing: "-0.2px" }}>{p.title}</p>
-                  <p className="where">{p.event} · {p.location}</p>
+                  <p className="role" style={{ fontSize: 18 }}>{p.title}</p>
+                  <p className="where">{p.event}, {p.location}</p>
                 </div>
               </div>
             ))}

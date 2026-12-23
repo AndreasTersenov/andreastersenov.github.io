@@ -8,9 +8,7 @@ import { gsap } from "../lib/gsap";
 import { initHeroMeshWarp } from "../lib/hero-mesh-warp";
 import { site } from "../lib/site";
 
-const HEADLINE = ["Cosmology"];
-const HEADLINE_ITALIC = ["and"];
-const HEADLINE_TAIL = ["AI."];
+const HEADLINE = ["Cosmology", "and", "AI"];
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -56,26 +54,8 @@ export default function Hero() {
         <div className="hero-grid">
           <div>
             <h1>
-              {HEADLINE.map((w, i) => (
-                <span className="hero-word" key={`a-${i}`}>
-                  {w}
-                  {" "}
-                </span>
-              ))}
-              <em>
-                {HEADLINE_ITALIC.map((w, i) => (
-                  <span className="hero-word" key={`b-${i}`}>
-                    {w}
-                    {i < HEADLINE_ITALIC.length - 1 ? " " : ""}
-                  </span>
-                ))}
-              </em>
-              {" "}
-              {HEADLINE_TAIL.map((w, i) => (
-                <span className="hero-word" key={`c-${i}`}>
-                  {w}
-                  {i < HEADLINE_TAIL.length - 1 ? " " : ""}
-                </span>
+              {HEADLINE.map((w) => (
+                <span className="hero-word" key={w}>{w}&nbsp;</span>
               ))}
             </h1>
             <p className="lede">
@@ -84,8 +64,8 @@ export default function Hero() {
               deep learning, and higher-order statistics.
             </p>
             <div className="ctaRow">
-              <Link className="btn btn-primary" href="/publications">Read my work</Link>
-              <Link className="btn btn-secondary" href="/cv">View CV</Link>
+              <Link className="btn btn-primary" href="/publications">Publications</Link>
+              <Link className="btn btn-secondary" href="/cv">CV</Link>
             </div>
           </div>
 
@@ -112,11 +92,11 @@ function ProfileCard() {
       <div className="profile-meta">
         <div className="profile-meta-row">
           <span className="lbl">Now</span>
-          <span className="val">{site.role} · {site.affiliation}</span>
+          <span className="val">{site.role}, {site.affiliation}</span>
         </div>
         <div className="profile-meta-row">
           <span className="lbl">Before</span>
-          <span className="val">PhD · Crete / FORTH and CEA Saclay</span>
+          <span className="val">PhD at Crete/FORTH and CEA Saclay</span>
         </div>
         <div className="profile-meta-row">
           <span className="lbl">Based in</span>

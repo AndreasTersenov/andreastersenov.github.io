@@ -12,7 +12,6 @@ export type Pub = {
 };
 
 export default function PublicationCard({ pub }: { pub: Pub }) {
-  const meta = [pub.year, ...(pub.tags ?? [])].filter(Boolean).join(" · ");
   return (
     <article className="pub" data-reveal>
       <div>
@@ -20,18 +19,19 @@ export default function PublicationCard({ pub }: { pub: Pub }) {
         <p className="authors">{pub.authors}</p>
         <p className="meta">
           <em>{pub.venue}</em>
-          {meta ? ` · ${meta}` : ""}
+          {pub.year ? ` (${pub.year})` : ""}
+          {pub.tags && <span className="tags">{pub.tags.join(", ")}</span>}
         </p>
       </div>
       <div className="actions">
         {pub.arxiv && (
           <a className="pub-link" href={`https://arxiv.org/abs/${pub.arxiv}`} target="_blank" rel="noreferrer">
-            arXiv ↗
+            arXiv
           </a>
         )}
         {pub.doi && (
           <a className="pub-link" href={`https://doi.org/${pub.doi}`} target="_blank" rel="noreferrer">
-            Journal ↗
+            Journal
           </a>
         )}
         {pub.arxiv && (
@@ -41,7 +41,7 @@ export default function PublicationCard({ pub }: { pub: Pub }) {
         )}
         {pub.code && (
           <a className="pub-link" href={pub.code} target="_blank" rel="noreferrer">
-            Code ↗
+            Code
           </a>
         )}
       </div>

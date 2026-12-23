@@ -16,12 +16,12 @@ export const metadata = {
 const postCss = `
 .post-header { max-width: 760px; margin: 0 auto 40px; }
 .post-header h1 {
-  font-family: var(--font-display); font-weight: 400; letter-spacing: -0.5px;
+  font-family: var(--font-display); font-weight: var(--heading-weight); letter-spacing: -0.015em;
   font-size: clamp(30px, 4.5vw, 44px); line-height: 1.15; color: var(--ink); margin: 14px 0 10px;
 }
 .post-body { max-width: 760px; margin: 0 auto; font-size: 17px; line-height: 1.72; color: var(--body); }
 .post-body h2 {
-  font-family: var(--font-display); font-weight: 400; letter-spacing: -0.3px;
+  font-family: var(--font-display); font-weight: var(--heading-weight); letter-spacing: -0.015em;
   font-size: 27px; color: var(--ink); margin: 44px 0 14px;
 }
 .post-body p { margin: 0 0 18px; }
@@ -50,7 +50,7 @@ export default function DiscoverSciencePost() {
           <header className="post-header">
             <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
               <span className="badge">Essay</span>
-              <span className="caption">August 30, 2026 · Andreas Tersenov</span>
+              <span className="caption">August 30, 2026</span>
             </div>
             <h1>What does it take to discover science?</h1>
           </header>

@@ -22,7 +22,7 @@ export default function HomePage() {
         <div className="container-1200">
           <SectionHeader
             title="Selected publications"
-            meta={<Link href="/publications" style={{ color: "var(--accent-text)" }}>View all →</Link>}
+            meta={<Link href="/publications" style={{ color: "var(--accent-text)" }}>All publications</Link>}
           />
           <Reveal stagger={0.1}>
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>

@@ -3,14 +3,13 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "../lib/gsap";
-import SpikeMark from "./SpikeMark";
 
 const affiliations = [
   { name: "University of Virginia", sub: "Department of Astronomy" },
   { name: "Euclid",     sub: "Cosmological Survey" },
   { name: "UNIONS",     sub: "Cosmological Survey" },
-  { name: "FORTH",      sub: "PhD 2023–2026 · TITAN ERA Chair" },
-  { name: "CEA Saclay", sub: "PhD 2023–2026 · CosmoStat lab" },
+  { name: "FORTH",      sub: "PhD 2023–2026, TITAN ERA Chair" },
+  { name: "CEA Saclay", sub: "PhD 2023–2026, CosmoStat lab" },
 ];
 
 export default function AffiliationsStrip() {
@@ -46,7 +45,6 @@ export default function AffiliationsStrip() {
           </div>
           {affiliations.map((a, i) => (
             <div className="item" key={i}>
-              <SpikeMark size={12} />
               <div>
                 {a.name}
                 <span className="sub">{a.sub}</span>

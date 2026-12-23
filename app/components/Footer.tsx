@@ -1,5 +1,4 @@
 import Link from "next/link";
-import SpikeMark from "./SpikeMark";
 import { site } from "../lib/site";
 
 export default function Footer() {
@@ -9,13 +8,11 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <div className="footer-brand">
-              <SpikeMark size={20} />
               <span className="name">Andreas Tersenov</span>
             </div>
             <p className="blurb">
-              {site.role} at the {site.affiliation}. Working at the intersection of weak
-              gravitational lensing, simulation-based inference, and deep learning for the physical
-              sciences.
+              {site.role} at the {site.affiliation}. Weak gravitational lensing,
+              simulation-based inference and deep learning for the physical sciences.
             </p>
           </div>
           <div>

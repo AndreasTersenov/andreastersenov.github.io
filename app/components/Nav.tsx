@@ -3,17 +3,16 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import SpikeMark from "./SpikeMark";
 import ThemeToggle from "./ThemeToggle";
 
 const items = [
-  { href: "/",             label: "about" },
-  { href: "/publications", label: "publications" },
-  { href: "/repositories", label: "repositories" },
-  { href: "/cv",           label: "cv" },
-  { href: "/presentations", label: "presentations" },
-  { href: "/teaching",     label: "teaching" },
-  { href: "/blog",         label: "blog" },
+  { href: "/",             label: "About" },
+  { href: "/publications", label: "Publications" },
+  { href: "/repositories", label: "Repositories" },
+  { href: "/cv",           label: "CV" },
+  { href: "/presentations", label: "Presentations" },
+  { href: "/teaching",     label: "Teaching" },
+  { href: "/blog",         label: "Blog" },
 ];
 
 export default function Nav() {
@@ -33,7 +32,6 @@ export default function Nav() {
     <header className="nav-shell">
       <div className="container-1200 nav-row">
         <Link href="/" className="nav-brand" aria-label="Andreas Tersenov — home">
-          <SpikeMark />
           <span className="name">Andreas Tersenov</span>
         </Link>
         <nav id="site-nav" className={`nav-links ${open ? "open" : ""}`} aria-label="Main">
@@ -52,13 +50,13 @@ export default function Nav() {
             );
           })}
           <Link href="/contact" className="nav-link nav-link-contact" onClick={() => setOpen(false)}>
-            get in touch
+            Contact
           </Link>
         </nav>
         <div className="nav-cta">
           <ThemeToggle />
           <Link className="btn btn-primary" href="/contact">
-            Get in touch
+            Contact
           </Link>
           <button
             type="button"

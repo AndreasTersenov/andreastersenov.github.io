@@ -21,7 +21,7 @@ export default function ContactPage() {
     <PageFade>
       <section className="section">
         <div className="container-1200">
-          <SectionHeader title="Get in touch" />
+          <SectionHeader title="Contact" />
 
           <p style={{ maxWidth: 620, margin: "-16px 0 32px" }}>
             I&apos;m open to research collaborations, talks, and conversations with industry teams
