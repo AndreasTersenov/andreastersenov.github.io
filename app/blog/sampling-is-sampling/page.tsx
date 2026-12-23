@@ -5,6 +5,12 @@ export const metadata = {
   title: "Sampling is sampling — Andreas Tersenov",
   description:
     "An outsider's audit of LLM test-time compute: the benchmark-winning particle filter samples the wrong distribution, the damage to its confidence signal is irreversible, and a 25% insurance stratum prevents it.",
+  openGraph: {
+    type: "article",
+    siteName: "Andreas Tersenov",
+    publishedTime: "2026-07-02",
+    images: [{ url: "/og/sampling-is-sampling.png", width: 1200, height: 630 }],
+  },
 };
 
 const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist";

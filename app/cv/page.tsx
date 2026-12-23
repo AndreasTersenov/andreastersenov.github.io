@@ -4,7 +4,7 @@ import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
 import { repos } from "../lib/repos";
 
-export const metadata = { title: "CV — Andreas Tersenov" };
+export const metadata = { title: "CV — Andreas Tersenov", description: "Appointments, education, awards, schools organised, teaching and software." };
 
 type Row = { when: string; role: string; where: string; desc?: string };
 

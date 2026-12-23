@@ -26,7 +26,6 @@ export default function Footer() {
             <Link className="lk" href="/cv">CV</Link>
             <Link className="lk" href="/presentations">Presentations</Link>
             <Link className="lk" href="/teaching">Teaching</Link>
-            <Link className="lk" href="/academy">Academy</Link>
             <Link className="lk" href="/blog">Blog</Link>
           </div>
           <div>

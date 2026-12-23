@@ -13,7 +13,6 @@ const items = [
   { href: "/cv",           label: "cv" },
   { href: "/presentations", label: "presentations" },
   { href: "/teaching",     label: "teaching" },
-  { href: "/academy",      label: "academy" },
   { href: "/blog",         label: "blog" },
 ];
 

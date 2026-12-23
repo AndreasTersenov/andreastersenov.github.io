@@ -1,5 +1,6 @@
 import Hero from "./components/Hero";
 import AffiliationsStrip from "./components/AffiliationsStrip";
+import Research from "./components/Research";
 import NewsStrip from "./components/NewsStrip";
 import SectionHeader from "./components/SectionHeader";
 import PublicationCard from "./components/PublicationCard";
@@ -14,6 +15,7 @@ export default function HomePage() {
     <>
       <Hero />
       <AffiliationsStrip />
+      <Research />
       <NewsStrip />
 
       <section className="section section-soft">

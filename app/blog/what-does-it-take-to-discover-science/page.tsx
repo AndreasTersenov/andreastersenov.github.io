@@ -5,6 +5,12 @@ export const metadata = {
   title: "What does it take to discover science? — Andreas Tersenov",
   description:
     "Language models are already good at searching within an existing scientific description. The harder thing is deciding when that description itself has to change, and our training record and research objectives may be exactly the wrong ones for it.",
+  openGraph: {
+    type: "article",
+    siteName: "Andreas Tersenov",
+    publishedTime: "2026-08-30",
+    images: [{ url: "/og/discover-science.png", width: 1200, height: 630 }],
+  },
 };
 
 const postCss = `

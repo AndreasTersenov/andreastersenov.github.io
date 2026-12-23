@@ -3,7 +3,7 @@ import PageFade from "../components/PageFade";
 import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
 
-export const metadata = { title: "Blog — Andreas Tersenov" };
+export const metadata = { title: "Blog — Andreas Tersenov", description: "Essays and research notes on cosmology, inference and AI." };
 
 type Post = { title: string; excerpt: string; date: string; tag: string; href: string };
 

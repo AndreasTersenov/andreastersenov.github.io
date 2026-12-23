@@ -2,7 +2,7 @@ import PageFade from "../components/PageFade";
 import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
 
-export const metadata = { title: "Presentations — Andreas Tersenov" };
+export const metadata = { title: "Presentations — Andreas Tersenov", description: "Talks, seminars and posters on weak lensing, with slides." };
 
 const SLIDES_BASE = "https://andreastersenov.github.io/talks";
 

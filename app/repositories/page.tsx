@@ -3,7 +3,7 @@ import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
 import { repos } from "../lib/repos";
 
-export const metadata = { title: "Repositories — Andreas Tersenov" };
+export const metadata = { title: "Repositories — Andreas Tersenov", description: "Open-source software for weak lensing and simulation-based inference." };
 
 export default function RepositoriesPage() {
   return (
