@@ -117,6 +117,6 @@ export function drawLensing(canvas: HTMLCanvasElement, o: Options) {
   });
   half(x, w, () => {
     g.drawImage(o.map, frame.ox, frame.oy, side, side);
-    drawGrid(g, o.field, frame, "rgba(255, 255, 255, 0.34)");
+    drawGrid(g, o.field, frame, "rgba(255, 255, 255, 0.3)");
   });
 }

@@ -11,7 +11,11 @@ export type Rect = { x: number; y: number; w: number; h: number };
 export const K = 10;
 const MIN = -3.2, MAX = 4.3;
 
-const RAMP = [[23, 64, 208], [70, 112, 238], [150, 180, 252], [255, 255, 255]];
+/** Inferno, evenly spaced in lightness; the images in public/research use the same colours. */
+const RAMP = [
+  [7, 5, 26], [40, 9, 75], [85, 22, 103], [140, 39, 103], [193, 60, 79],
+  [228, 103, 54], [249, 153, 31], [250, 208, 71], [252, 253, 168],
+];
 const unit = (v: number) => (v / 50 - MIN) / (MAX - MIN);
 const cellOf = (v: number) => Math.min(K - 1, Math.max(0, Math.floor(unit(v) * K)));
 
@@ -22,8 +26,9 @@ function paint(n: number, values: number[]) {
   c.width = c.height = n;
   const g = c.getContext("2d")!;
   const d = g.createImageData(n, n);
+  const top = RAMP.length - 1;
   values.forEach((v, i) => {
-    const t = Math.min(2.999, Math.max(0, (0.3 + (0.15 * v) / 50) * 3));
+    const t = Math.min(top - 0.001, Math.max(0, (0.36 + (0.15 * v) / 50) * top));
     const k = Math.floor(t);
     for (let j = 0; j < 3; j++) d.data[4 * i + j] = RAMP[k][j] + (t - k) * (RAMP[k + 1][j] - RAMP[k][j]);
     d.data[4 * i + 3] = 255;
@@ -50,7 +55,7 @@ type Options = {
   selected: number;
   /** 0: every pixel sits on the first map, 1: every pixel is in the plane */
   t: number;
-  ink: string; blue: string; mark: string; hairline: string;
+  ink: string; color: string; mark: string; hairline: string;
 };
 
 export function drawJoint(canvas: HTMLCanvasElement, o: Options) {
@@ -66,7 +71,7 @@ export function drawJoint(canvas: HTMLCanvasElement, o: Options) {
   const shown = Math.max(0, (o.t - 0.75) / 0.25);
 
   // cells of the plane, shaded by the weight they hold
-  g.fillStyle = o.blue;
+  g.fillStyle = o.color;
   j.weight.forEach((q, k) => {
     if (!q) return;
     g.globalAlpha = shown * (0.06 + 0.94 * q ** 0.7);

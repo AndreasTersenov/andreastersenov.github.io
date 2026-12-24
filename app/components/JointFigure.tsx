@@ -39,7 +39,7 @@ export default function JointFigure() {
         drawJoint(el, {
           joint: joint.current, t, selected: selected.current,
           mapA: rect(mapA.current), mapB: rect(mapB.current), plane: rect(plane.current),
-          ink: token("--ink"), blue: token("--figure-blue"), mark: token("--figure-mark"), hairline: token("--hairline"),
+          ink: token("--ink"), color: token("--figure-color"), mark: token("--figure-mark"), hairline: token("--hairline"),
         });
       };
       redraw.current = draw;
